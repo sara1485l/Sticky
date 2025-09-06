@@ -1,0 +1,111 @@
+/* ====== Auth Forms ====== */
+.container {
+    max-width: 500px;
+    margin: 50px auto 80px auto; /* يعطي مسافة من الأعلى والأسفل */
+    padding: 30px 40px;
+    background-color: #FFF8E1; /* لون فاتح شبيه بملاحظات الـ Sticky */
+    border-radius: 12px;
+    box-shadow: 0 8px 20px rgba(0,0,0,0.15);
+    text-align: center;
+}
+
+.container h1 {
+    font-size: 32px;
+    margin-bottom: 25px;
+    color: #FF5722; /* لون العنوان مشابه للأزرار */
+}
+
+.container input[type="text"],
+.container input[type="email"],
+.container input[type="password"] {
+    width: 100%;
+    padding: 12px;
+    margin: 10px 0;
+    border-radius: 8px;
+    border: 1px solid #FFCC80;
+    font-size: 16px;
+    box-sizing: border-box;
+}
+
+.container button.button {
+    width: 100%;
+    padding: 14px;
+    margin-top: 15px;
+    font-size: 18px;
+    border-radius: 8px;
+}
+
+.auth-links {
+    margin-top: 20px;
+    display: flex;
+    justify-content: center;
+    gap: 10px;
+}
+
+.auth-links a.button {
+    width: auto;
+    padding: 10px 20px;
+    font-size: 16px;
+}
+
+/* الرسائل */
+.message-success {
+    color: green;
+    font-weight: 600;
+    margin-bottom: 15px;
+}
+
+.message-error {
+    color: red;
+    font-weight: 600;
+    margin-bottom: 15px;
+}
+
+/* ====== Header ====== */
+.header {
+    background-color: #FFEB3B; /* لون Sticky Notes */
+    padding: 25px 0; /* زيادة ارتفاع الهيدر */
+    box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+    position: sticky;
+    top: 0;
+    z-index: 999;
+}
+
+.header-container {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 20px;
+}
+
+.logo-text {
+    font-size: 28px;
+    font-weight: bold;
+    color: #333;
+    text-decoration: none;
+}
+
+.nav a,
+.nav .nav-button {
+    margin-left: 20px;
+    text-decoration: none;
+    color: #333;
+    font-weight: 600;
+    font-size: 18px;
+}
+
+.nav a:hover,
+.nav .nav-button:hover {
+    color: #555;
+}
+
+/* زر Logout يشبه الرابط */
+.nav-button {
+    background: none;
+    border: none;
+    cursor: pointer;
+    padding: 0;
+    font-family: inherit;
+}

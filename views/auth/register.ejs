@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Register - Sticky</title>
+    <link rel="stylesheet" href="/css/sticky.css">
+    <link rel="stylesheet" href="/css/auth.css">
+</head>
+<body>
+    <%- include('../partials/header.ejs') %>
+
+    <div class="container">
+        <h1>Register</h1>
+
+        <% if (message) { %>
+            <p class="<%= messageType === 'error' ? 'message-error' : 'message-success' %>"><%= message %></p>
+        <% } %>
+
+        <form action="/auth/register" method="POST">
+            <input type="text" name="username" placeholder="Username" required>
+            <input type="email" name="email" placeholder="Email" required>
+            <input type="password" name="password" placeholder="Password" required>
+            <input type="text" name="firstName" placeholder="First Name">
+            <input type="text" name="lastName" placeholder="Last Name">
+            <button type="submit" class="button">Register</button>
+        </form>
+
+        <div class="auth-links">
+            <a href="/auth/login" class="button">Already have an account? Login</a>
+        </div>
+    </div>
+</body>
+</html>

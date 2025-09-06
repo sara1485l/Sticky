@@ -1,0 +1,168 @@
+/* sticky.css */
+
+/* ====== Global ====== */
+body {
+    margin: 0;
+    padding: 0;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background-color: #FAFAFA; /* الخلفية العامة */
+    color: #222222; /* نصوص عامة */
+}
+
+/* ====== Container ====== */
+.container {
+    width: 90%;
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 20px;
+}
+
+/* ====== Headers ====== */
+h1, h2, h3 {
+    color: #222222;
+    margin-bottom: 15px;
+}
+
+/* صفحة كاملة */
+.page-content {
+    display: flex;
+    flex-direction: column;
+    align-items: center; /* يركّز محتوى الصفحة */
+    padding: 20px;
+}
+
+/* Notes grid */
+.notes-grid {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center; /* يضع النوتات في وسط الصفحة */
+    gap: 15px;
+    margin-top: 20px;
+    max-width: 1000px; /* الحد الأقصى للعرض */
+}
+
+/* كل نوت */
+.note {
+    width: 200px;
+    min-height: 120px;
+    max-height: 180px;
+    padding: 15px;
+    border-radius: 8px;
+    color: #333;
+    font-weight: 500;
+    box-shadow: 2px 2px 6px rgba(0,0,0,0.1);
+    overflow: hidden;
+    text-overflow: ellipsis;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-start;
+    word-wrap: break-word;
+}
+
+.note strong {
+    margin-bottom: 8px;
+}
+
+/* ألوان Sticky Notes */
+.note-yellow { background-color: #FFEB3B; }
+.note-pink { background-color: #FFCDD2; }
+.note-green { background-color: #C8E6C9; }
+.note-blue { background-color: #BBDEFB; }
+
+/* ====== Buttons ====== */
+.button {
+    display: inline-block;
+    padding: 10px 20px;
+    margin: 10px 0;
+    font-size: 16px;
+    font-weight: 600;
+    color: #FFFFFF;
+    background-color: #FF5722;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    text-decoration: none;
+    transition: background-color 0.2s, transform 0.2s;
+}
+
+.button:hover {
+    background-color: #E64A19;
+    transform: translateY(-2px);
+}
+
+/* ====== Inputs ====== */
+input[type="text"], textarea {
+    width: 100%;
+    padding: 10px;
+    margin: 8px 0 15px 0;
+    border: 1px solid #ccc;
+    border-radius: 5px;
+    font-size: 16px;
+    box-sizing: border-box;
+}
+
+/* ====== Layout ====== */
+.notes-grid {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: flex-start;
+}
+
+/* ====== Small helpers ====== */
+.text-center {
+    text-align: center;
+}
+/* Header */
+.header {
+    background-color: #FFEB3B; /* لون Sticky Notes */
+    padding: 15px 0;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+    position: sticky;
+    top: 0;
+    z-index: 999;
+}
+
+.header-container {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+.logo-text {
+    font-size: 24px;
+    font-weight: bold;
+    color: #333;
+    text-decoration: none;
+}
+
+.nav a,
+.nav .nav-button {
+    margin-left: 15px;
+    text-decoration: none;
+    color: #333;
+    font-weight: 500;
+    font-size: 16px;
+}
+
+.nav a:hover,
+.nav .nav-button:hover {
+    color: #555;
+}
+
+/* زر Logout يشبه الرابط */
+.nav-button {
+    background: none;
+    border: none;
+    cursor: pointer;
+    padding: 0;
+    font-family: inherit;
+}
+
+.message-success {
+    color: green;
+}
+.message-error {
+    color: red;
+}

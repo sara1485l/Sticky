@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Notes - Sticky</title>
+    <link rel="stylesheet" href="/css/sticky.css">
+    <link rel="stylesheet" href="/css/notes.css">
+</head>
+<body>
+<%- include('../partials/header.ejs') %>
+
+<div class="container">
+    <h1 class="text-center">Notes</h1>
+
+    <p id="message" class="text-center" style="display:none;"></p>
+
+    <% if (currentUser) { %>
+        <p class="welcome text-center">Welcome, <%= currentUser.username %></p>
+
+        <div class="text-center">
+            <button class="button" id="openCreateModal">Create Note</button>
+        </div>
+
+        <h2>All Notes</h2>
+        <% if (notes.length === 0) { %>
+            <p>No notes yet.</p>
+        <% } else { %>
+            <div class="notes-grid">
+                <% notes.forEach((note, index) => { %>
+                    <% 
+                        const colors = ['note-yellow','note-pink','note-green','note-blue'];
+                        const colorClass = colors[index % colors.length];
+                    %>
+                    <div class="note <%= colorClass %>">
+                        <strong><%= note.title %></strong> (<%= note.categoryName || 'No Category' %>)<br>
+                        <%= note.content %><br><br>
+                        <div style="text-align:center;">
+                            <button class="button openUpdateModal" 
+                                    data-id="<%= note._id %>" 
+                                    data-title="<%= note.title %>" 
+                                    data-content="<%= note.content %>" 
+                                    data-category="<%= note.categoryName %>">
+                                Update
+                            </button>
+
+                            <form action="/notes/<%= note._id %>?_method=DELETE" method="POST" style="display:inline;">
+                                <button type="submit" class="button">Delete</button>
+                            </form>
+                        </div>
+                    </div>
+                <% }) %>
+            </div>
+        <% } %>
+
+    <% } else { %>
+        <p class="text-center">Please <a href="/auth/login">login</a> to see your notes.</p>
+    <% } %>
+
+    <hr>
+    <div class="text-center">
+        <a href="/"><button class="button button-back">Back to Homepage</button></a>
+    </div>
+</div>
+
+<div id="createModal" class="modal">
+    <div class="modal-content">
+        <span class="close" id="closeCreateModal">&times;</span>
+        <h2>Create Note</h2>
+        <form id="createForm">
+            <input type="text" name="title" placeholder="Title" required>
+            <textarea name="content" placeholder="Content" required></textarea>
+            <select name="categoryName">
+                <option value="">--Select Category--</option>
+                <% categories.forEach(cat => { %>
+                    <option value="<%= cat.name %>"><%= cat.name %></option>
+                <% }) %>
+            </select>
+            <button type="submit" class="button">Create Note</button>
+        </form>
+    </div>
+</div>
+
+\<div id="updateModal" class="modal">
+    <div class="modal-content">
+        <span class="close" id="closeUpdateModal">&times;</span>
+        <h2>Update Note</h2>
+        <form id="updateForm">
+            <input type="text" name="title" id="updateTitle" required>
+            <textarea name="content" id="updateContent" required></textarea>
+            <select name="categoryName" id="updateCategory">
+                <option value="">--Select Category--</option>
+                <% categories.forEach(cat => { %>
+                    <option value="<%= cat.name %>"><%= cat.name %></option>
+                <% }) %>
+            </select>
+            <button type="submit" class="button">Update Note</button>
+        </form>
+    </div>
+</div>
+
+<script>
+    const createModal = document.getElementById('createModal');
+    const openCreateBtn = document.getElementById('openCreateModal');
+    const closeCreate = document.getElementById('closeCreateModal');
+    const createForm = document.getElementById('createForm');
+    const messageDiv = document.getElementById('message');
+
+    const updateModal = document.getElementById('updateModal');
+    const closeUpdate = document.getElementById('closeUpdateModal');
+    const updateForm = document.getElementById('updateForm');
+    const updateTitle = document.getElementById('updateTitle');
+    const updateContent = document.getElementById('updateContent');
+    const updateCategory = document.getElementById('updateCategory');
+
+    openCreateBtn.onclick = () => createModal.style.display = 'block';
+    closeCreate.onclick = () => createModal.style.display = 'none';
+    closeUpdate.onclick = () => updateModal.style.display = 'none';
+    window.onclick = e => { 
+        if(e.target == createModal) createModal.style.display = 'none';
+        if(e.target == updateModal) updateModal.style.display = 'none';
+    }
+
+    createForm.addEventListener('submit', async (e) => {
+        e.preventDefault();
+        const formData = new FormData(createForm);
+        const data = Object.fromEntries(formData.entries());
+
+        const res = await fetch('/notes', {
+            method: 'POST',
+            headers: {'Content-Type': 'application/json'},
+            body: JSON.stringify(data)
+        });
+        const result = await res.json();
+        if(res.ok) {
+            messageDiv.textContent = 'Note created successfully!';
+            messageDiv.className = 'text-center message-success';
+            messageDiv.style.display = 'block';
+            createModal.style.display = 'none';
+            setTimeout(()=>location.reload(), 1000); 
+        } else {
+            messageDiv.textContent = result.message || 'Error creating note';
+            messageDiv.className = 'text-center message-error';
+            messageDiv.style.display = 'block';
+        }
+    });
+
+    document.querySelectorAll('.openUpdateModal').forEach(btn => {
+        btn.addEventListener('click', () => {
+            updateForm.dataset.id = btn.dataset.id;
+            updateTitle.value = btn.dataset.title;
+            updateContent.value = btn.dataset.content;
+            updateCategory.value = btn.dataset.category;
+            updateModal.style.display = 'block';
+        });
+    });
+
+    updateForm.addEventListener('submit', async (e) => {
+        e.preventDefault();
+        const id = updateForm.dataset.id;
+        const data = {
+            title: updateTitle.value,
+            content: updateContent.value,
+            categoryName: updateCategory.value
+        };
+
+        const res = await fetch('/notes/' + id + '?_method=PUT', {
+            method: 'POST',
+            headers: {'Content-Type': 'application/json'},
+            body: JSON.stringify(data)
+        });
+        const result = await res.json();
+        if(res.ok) {
+            messageDiv.textContent = 'Note updated successfully!';
+            messageDiv.className = 'text-center message-success';
+            messageDiv.style.display = 'block';
+            updateModal.style.display = 'none';
+            setTimeout(()=>location.reload(), 1000);
+        } else {
+            messageDiv.textContent = result.message || 'Error updating note';
+            messageDiv.className = 'text-center message-error';
+            messageDiv.style.display = 'block';
+        }
+    });
+
+    setTimeout(() => messageDiv.style.display='none', 3000);
+</script>
+</body>
+</html>

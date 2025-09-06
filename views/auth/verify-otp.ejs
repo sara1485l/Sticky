@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Verify OTP - Sticky</title>
+    <link rel="stylesheet" href="/css/sticky.css">
+    <link rel="stylesheet" href="/css/auth.css">
+</head>
+<body>
+    <%- include('../partials/header.ejs') %>
+
+    <div class="container">
+        <h1>Verify OTP for <%= username %></h1>
+
+        <% if (message) { %>
+           <p style="color:red;" class="text-center"><%= message %></p>
+
+        <% } %>
+
+        <form action="/auth/login/verify" method="POST">
+            <input type="hidden" name="username" value="<%= username %>">
+            <input type="text" name="otp" placeholder="Enter OTP" required>
+            <button type="submit" class="button">Verify</button>
+        </form>
+    </div>
+</body>
+</html>

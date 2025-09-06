@@ -1,0 +1,22 @@
+<header class="header">
+    <div class="container header-container">
+        <div class="logo">
+            <a href="/" class="logo-text">Sticky</a>
+        </div>
+        <nav class="nav">
+            <a href="/">Home</a>
+            <% if (currentUser) { %>
+                <a href="/notes">Notes</a>
+                <a href="/categories">Categories</a>
+                <a href="/profile">Profile</a>
+
+                <form action="/auth/logout" method="POST" style="display:inline;">
+                    <button type="submit" class="nav-button">Logout</button>
+                </form>
+            <% } else { %>
+                <a href="/auth/login">Login</a>
+                <a href="/auth/register">Register</a>
+            <% } %>
+        </nav>
+    </div>
+</header>

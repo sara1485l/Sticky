@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Homepage - Sticky</title>
+    <link rel="stylesheet" href="/css/sticky.css">
+</head>
+<body>
+<%- include('../partials/header.ejs') %>
+
+<div class="page-content">
+    <h1 class="text-center">Sticky</h1>
+
+    <% if (currentUser) { %>
+        <p class="welcome text-center">Welcome, <%= currentUser.username %></p>
+        <div class="buttons text-center">
+            <a href="/notes"><button class="button">Go to Notes</button></a>
+            <a href="/categories"><button class="button">Go to Categories</button></a>
+            <a href="/profile"><button class="button">My Profile</button></a>
+        </div>
+
+        <div class="notes-grid">
+            <% 
+                const colors = ['note-yellow', 'note-pink', 'note-green', 'note-blue'];
+                notes.forEach((note, index) => { 
+                    const colorClass = colors[index % colors.length];
+            %>
+                <div class="note <%= colorClass %>">
+                    <strong><%= note.title %></strong><br>
+                    <%= note.content %>
+                </div>
+            <% }) %>
+        </div>
+    <% } else { %>
+        <p class="welcome text-center">You are not logged in.</p>
+        <div class="buttons text-center">
+            <a href="/auth/login"><button class="button">Login</button></a>
+            <a href="/auth/register"><button class="button">Register</button></a>
+        </div>
+    <% } %>
+</div>
+
+</body>
+</html>

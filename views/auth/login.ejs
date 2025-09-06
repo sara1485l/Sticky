@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Login - Sticky</title>
+    <link rel="stylesheet" href="/css/sticky.css">
+    <link rel="stylesheet" href="/css/auth.css">
+</head>
+<body>
+    <%- include('../partials/header.ejs') %>
+
+    <div class="container">
+        <h1>Login</h1>
+
+        <% if (message) { %>
+            <p class="<%= messageType === 'error' ? 'message-error' : 'message-success' %>"><%= message %></p>
+        <% } %>
+
+        <form action="/auth/login/start" method="POST">
+            <input type="text" name="username" placeholder="Username" required>
+            <input type="password" name="password" placeholder="Password" required>
+            <button type="submit" class="button">Login</button>
+        </form>
+
+        <div class="auth-links">
+            <a href="/auth/register" class="button">Register</a>
+            <a href="/auth/forgot-password" class="button">Forgot Password?</a>
+        </div>
+    </div>
+</body>
+</html>

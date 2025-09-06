@@ -1,0 +1,110 @@
+/* profile.css */
+
+/* ====== Body & Container ===== */
+.container {
+    max-width: 800px;
+    margin: 30px auto;
+    padding: 20px;
+}
+
+/* ====== Page Title ===== */
+h1.text-center {
+    font-size: 32px;
+    margin-bottom: 30px;
+    color: #333;
+}
+
+/* ====== Cards ===== */
+.profile-card {
+    background-color: #FAFAFA;
+    padding: 20px;
+    margin-bottom: 25px;
+    border-radius: 12px;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.08);
+    transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.profile-card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 6px 15px rgba(0,0,0,0.12);
+}
+
+/* ====== Card Titles ===== */
+.profile-card h2 {
+    margin-bottom: 15px;
+    color: #FF5722;
+    font-size: 20px;
+}
+
+/* ====== Inputs ===== */
+input[type="text"],
+input[type="password"],
+select {
+    width: 100%;
+    padding: 10px;
+    margin-bottom: 15px;
+    border-radius: 6px;
+    border: 1px solid #ccc;
+    font-size: 16px;
+    box-sizing: border-box;
+}
+
+/* ====== Labels ===== */
+label {
+    display: block;
+    margin-bottom: 6px;
+    font-weight: 500;
+}
+
+/* ====== Buttons ===== */
+.button {
+    display: inline-block;
+    padding: 10px 20px;
+    font-size: 16px;
+    font-weight: 600;
+    color: #fff;
+    background-color: #FF5722;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+    transition: background-color 0.2s, transform 0.2s;
+}
+
+.button:hover {
+    background-color: #E64A19;
+    transform: translateY(-2px);
+}
+
+/* ====== Messages ===== */
+.message-success {
+    color: green;
+    text-align: center;
+    margin-bottom: 15px;
+    font-weight: 500;
+}
+
+.message-error {
+    color: red;
+    text-align: center;
+    margin-bottom: 15px;
+    font-weight: 500;
+}
+
+/* ====== Text Center ===== */
+.text-center {
+    text-align: center;
+}
+
+/* ====== Profile Info Paragraphs ===== */
+.profile-card p {
+    margin: 5px 0;
+    font-size: 16px;
+}
+
+/* ====== Checkbox Styling ===== */
+input[type="checkbox"] {
+    width: auto;
+    margin-right: 8px;
+    transform: scale(1.2);
+    cursor: pointer;
+}

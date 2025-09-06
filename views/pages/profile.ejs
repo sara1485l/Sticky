@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Profile - Sticky</title>
+    <link rel="stylesheet" href="/css/sticky.css">
+    <link rel="stylesheet" href="/css/profile.css">
+</head>
+
+<body><body><%- include('../partials/header.ejs') %>
+<div class="container">
+    <h1 class="text-center">My Profile</h1>
+
+    <% if (message) { %>
+        <p class="<%= messageType === 'error' ? 'message-error' : 'message-success' %>"><%= message %></p>
+    <% } %>
+
+
+    <div class="profile-card">
+        <p><strong>Username:</strong> <%= currentUser.username %></p>
+        <p><strong>Email:</strong> <%= currentUser.email %></p>
+        <p><strong>First Name:</strong> <%= currentUser.firstName || '-' %></p>
+        <p><strong>Last Name:</strong> <%= currentUser.lastName || '-' %></p>
+        <p><strong>OTP Enabled:</strong> <%= currentUser.enableOtp ? 'Yes' : 'No' %></p>
+    </div>
+
+    <div class="profile-card">
+        <h2>Change Name</h2>
+        <form action="/profile/change-name" method="POST">
+            <input type="text" name="firstName" placeholder="First Name" value="<%= currentUser.firstName %>">
+            <input type="text" name="lastName" placeholder="Last Name" value="<%= currentUser.lastName %>">
+            <button type="submit" class="button">Update Name</button>
+        </form>
+    </div>
+
+    <div class="profile-card">
+        <h2>Change Password</h2>
+        <form action="/profile/change-password" method="POST">
+            <input type="password" name="oldPassword" placeholder="Old Password" required>
+            <input type="password" name="newPassword" placeholder="New Password" required>
+            <input type="password" name="confirmPassword" placeholder="Confirm New Password" required>
+            <button type="submit" class="button">Change Password</button>
+        </form>
+    </div>
+
+    <div class="profile-card">
+        <h2>OTP Settings</h2>
+        <form action="/profile/toggle-otp" method="POST">
+            <label>
+                <input type="checkbox" name="enableOtp" <%= currentUser.enableOtp ? 'checked' : '' %> >
+                Enable OTP
+            </label>
+            <button type="submit" class="button">Update OTP Settings</button>
+        </form>
+    </div>
+
+    <div class="text-center">
+        <a href="/"><button class="button">Back to Homepage</button></a>
+    </div>
+</div>
+
+</body>
+</html>
